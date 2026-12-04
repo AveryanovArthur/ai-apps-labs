@@ -1,0 +1,82 @@
+:root {
+  --bg: #f4f1ea;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --card: #fffcf7;
+  --line: #d6d3d1;
+  --accent: #0f766e;
+  --accent-ink: #fff;
+  --danger: #b91c1c;
+  --warn: #b45309;
+  --ok: #047857;
+  --focus: #0f766e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.45;
+}
+main { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: 1.6rem; margin: 0 0 0.35rem; }
+.lede { color: var(--muted); margin-bottom: 1.25rem; }
+label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+input[type="text"], input[type="file"], textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  font: inherit;
+  background: #fff;
+}
+input[type="file"] { padding: 0.45rem 0.5rem; }rea { min-height: 10rem; resize: vertical; }
+.hint { color: var(--muted); font-size: 0.9rem; margin: 0.3rem 0 0.8rem; }
+.field-error { color: var(--danger); font-size: 0.9rem; min-height: 1.2rem; }
+.row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+button, .btn {
+  font: inherit;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+}
+button.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.banner {
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.banner.error { border-color: var(--danger); color: var(--danger); }
+.banner.warn { border-color: var(--warn); color: var(--warn); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1rem 1.1rem;
+  margin-top: 1rem;
+}
+.meta { font-size: 0.85rem; color: var(--muted); }
+.task { border-top: 1px solid var(--line); padding: 0.7rem 0; }
+.task:first-of-type { border-top: 0; }
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #ccfbf1;
+  color: #115e59;
+  margin-right: 0.35rem;
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+ul.plain { padding-left: 1.2rem; }

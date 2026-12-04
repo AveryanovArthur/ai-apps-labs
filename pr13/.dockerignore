@@ -1,0 +1,15 @@
+.venv
+__pycache__
+*.pyc
+.env
+.env.local
+data
+logs
+tests
+eval/results
+.git
+.gitignore
+*.md
+docs/adr
+docs/passport.md
+.pytest_cache

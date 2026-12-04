@@ -1,0 +1,45 @@
+# Віртуальне середовище
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Секрети й локальні налаштування
+.env
+.env.local
+*.local.json
+
+# Дані, кеш, журнал (містять службовий стан; не ПДн за правилами застосунку)
+data/*.db
+data/*.db-journal
+data/cache.json
+logs/
+*.log
+data/
+*.db
+
+# Артефакти оцінювання з живими відповідями
+eval/results/
+eval/runs/
+
+# Редактори та ОС
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+dist/
+build/
+body.json
+reset_circuit.py
+reset_limits.py

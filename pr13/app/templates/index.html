@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Генератор чек-листа з нотатки</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <main>
+    <h1>Чек-лист задач і дедлайнів</h1>
+    <p class="lede">Вставте хаотичне ТЗ або нотатку. Застосунок збере структурований список — ви перевірите й за потреби виправите його.</p>
+
+    <form id="form" novalidate>
+      <div>
+        <label for="project">Назва проєкту (необовʼязково)</label>
+        <input id="project" name="project" type="text" maxlength="120" autocomplete="off">
+        <p id="project-hint" class="hint">Лише для заголовка чек-листа, не передається як команда моделі окремо від нотатки.</p>
+        <p id="project-error" class="field-error" role="status"></p>
+      </div>
+      <div>
+        <label for="note">Нотатка або чорнове ТЗ</label>
+        <textarea id="note" name="note" required minlength="30" maxlength="8000" aria-describedby="note-hint note-error"></textarea>
+        <p id="note-hint" class="hint">Від <span id="min-chars">30</span> до <span id="max-chars">8000</span> символів. Не вставляйте паролі, ключі й персональні дані.</p>
+        <p id="note-error" class="field-error" role="status"></p>
+      </div>
+      <div>
+        <label for="doc-file">Або завантажити документ (.txt, .md, .docx)</label>
+        <input id="doc-file" type="file" accept=".txt,.md,.markdown,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        <p class="hint">Текст витягнеться в поле нотатки (макс. ~512 КБ). PDF не підтримується. Можна дописати вручну перед генерацією.</p>
+        <p id="doc-error" class="field-error" role="status"></p>
+      </div>
+      <div class="row">
+        <button type="submit" id="submit">Згенерувати</button>
+        <button type="button" class="secondary" id="sample">Підставити приклад</button>
+        <button type="button" class="secondary" id="cancel" hidden>Скасувати</button>
+      </div>
+    </form>
+
+    <p id="status" class="banner" aria-live="polite" hidden></p>
+
+    <section id="empty" class="card">
+      <h2>Порожній стан</h2>
+      <p>Ще немає результату. Натисніть «Підставити приклад», щоб побачити типову нотатку, або вставте своє ТЗ.</p>
+      <p class="meta">Межі: одна нотатка за раз, дати без годин, без відправки в Jira. Модель пропонує задачі, код перевіряє схему, ви затверджуєте.</p>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <div class="meta" id="origin-line"></div>
+      <h2 id="result-title"></h2>
+      <p id="insufficient" class="banner warn" hidden>Даних не вистачає — перегляньте питання нижче перед тим, як нести список у трекер.</p>
+      <div id="tasks"></div>
+      <h3>Припущення</h3>
+      <ul class="plain" id="assumptions"></ul>
+      <h3>Уточнення</h3>
+      <ul class="plain" id="questions"></ul>
+      <div class="row" style="margin-top:1rem">
+        <button type="button" id="edit-toggle" class="secondary">Редагувати</button>
+        <button type="button" id="retry" class="secondary">Повторити як новий варіант</button>
+      </div>
+      <form id="edit-form" hidden>
+        <label for="edit-json">JSON чек-листа (змінюйте обережно)</label>
+        <textarea id="edit-json" aria-describedby="edit-error"></textarea>
+        <p id="edit-error" class="field-error"></p>
+        <button type="submit">Зберегти як нову версію</button>
+      </form>
+      <p class="meta" id="versions"></p>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
