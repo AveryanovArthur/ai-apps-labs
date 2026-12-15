@@ -28,17 +28,41 @@ pr2/eval/expected.json
 # Власний набір звернень і висновки (ПР3, ПР4)
 pr3/compare/requests.json
 pr3/compare/findings.md
+
+
 pr4/compare/requests.json
 pr4/compare/findings.md
+
+
 pr5/index/
 pr5/compare/queries.json
 pr5/compare/findings.md
+
+
 pr6/index/
 pr6/eval/questions.json
 pr6/eval/findings.md
 eval/results-*.json
 pr6/data/index.pkl
 pr6/eval/results-*.json
+
+
+pr7/samples/own/
+pr7/eval/findings.md
+
+# Власний набір питань і висновки (ПР8)
+pr8/eval/questions.json
+pr8/eval/findings.md
+
+# Стан звернень, власний набір звернень і висновки (ПР9): у стані —
+# тексти звернень клієнтів
+pr9/runs/
+pr9/eval/requests.json
+pr9/eval/findings.md
+
+# Висновки перевірки стійкості (ПР10)
+pr10/eval/findings.md
+
 # Редактори та ОС
 .vscode/
 .idea/
